@@ -1,0 +1,2 @@
+# Netlify: TMDB rasmlarini proksi (statik hosting)
+/tmdb-img/*  https://image.tmdb.org/:splat  200
