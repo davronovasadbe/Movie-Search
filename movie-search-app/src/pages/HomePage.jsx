@@ -1,77 +1,73 @@
-import { useCallback, useEffect, useState } from 'react'
-import { fetchPopularMovies, searchMovies } from '../api/tmdb'
-import { MovieCard } from '../components/MovieCard'
-import { Spinner } from '../components/Spinner'
+import { useCallback, useEffect, useState } from "react";
+import { fetchPopularMovies, searchMovies } from "../api/tmdb";
+import { MovieCard } from "../components/MovieCard";
+import { Spinner } from "../components/Spinner";
 
 export function HomePage() {
-  const [movies, setMovies] = useState([])
-  const [loading, setLoading] = useState(true)
-  const [error, setError] = useState(null)
-  const [query, setQuery] = useState('')
+  const [movies, setMovies] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
+  const [query, setQuery] = useState("");
 
   const loadPopular = useCallback(async () => {
-    setLoading(true)
-    setError(null)
+    setLoading(true);
+    setError(null);
     try {
-      const data = await fetchPopularMovies()
-      setMovies(data)
-    } catch {
-      setError('Internetni tekshiring yoki keyinroq qayta urinib ko‘ring.')
-      setMovies([])
+      const data = await fetchPopularMovies();
+      console.log("Loaded movies:", data.length);
+      setMovies(data);
+      if (data.length === 0) {
+        setError("Hech qanday film topilmadi.");
+      }
+    } catch (err) {
+      console.error("Load error:", err);
+      setError("Internetni tekshiring yoki keyinroq qayta urinib ko‘ring.");
+      setMovies([]);
     } finally {
-      setLoading(false)
+      setLoading(false);
     }
-  }, [])
+  }, []);
 
   useEffect(() => {
-    loadPopular()
-  }, [loadPopular])
+    loadPopular();
+  }, [loadPopular]);
 
   const runSearch = async () => {
-    const q = query.trim()
+    const q = query.trim();
     if (!q) {
-      await loadPopular()
-      return
+      await loadPopular();
+      return;
     }
 
-    setLoading(true)
-    setError(null)
+    setLoading(true);
+    setError(null);
     try {
-      const data = await searchMovies(q)
+      const data = await searchMovies(q);
+      console.log("Search results:", data.length);
       if (data.length === 0) {
-        setError('Film topilmadi.')
-        setMovies([])
+        setError("Film topilmadi.");
+        setMovies([]);
       } else {
-        setMovies(data)
+        setMovies(data);
       }
-    } catch {
-      setError('Internetni tekshiring yoki keyinroq qayta urinib ko‘ring.')
-      setMovies([])
+    } catch (err) {
+      console.error("Search error:", err);
+      setError("Internetni tekshiring yoki keyinroq qayta urinib ko‘ring.");
+      setMovies([]);
     } finally {
-      setLoading(false)
+      setLoading(false);
     }
-  }
+  };
 
   const onSubmit = (e) => {
-    e.preventDefault()
-    void runSearch()
-  }
+    e.preventDefault();
+    void runSearch();
+  };
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-[#f8fafc] via-[#eef6ff] to-[#dbeafe] text-slate-800">
-      <header className="border-b-2 border-[#93c5fd] bg-white/90 px-4 py-8 shadow-sm">
+    <div className="min-h-screen bg-[black] text-slate-800">
+      <header className="bg-[Black] px-4 py-8">
         <div className="mx-auto max-w-6xl text-center">
-          <h1 className="text-2xl font-bold tracking-tight text-[#1e3a5f] sm:text-3xl">
-            Search your favorite movie
-          </h1>
-          <p className="mt-2 text-sm text-slate-600">
-            Sevimli filmingizni yozing, Enter yoki «Qidirish» tugmasini bosing
-          </p>
-          <p className="mx-auto mt-2 max-w-xl text-xs text-slate-500">
-            Posterlar: dasturni faqat <kbd className="rounded border border-slate-300 bg-slate-100 px-1">npm run dev</kbd> yoki{' '}
-            <kbd className="rounded border border-slate-300 bg-slate-100 px-1">npm run preview</kbd> bilan oching — tarmoq TMDB ni bloklasa ham Vite proksi yordam beradi.
-          </p>
-
           <form
             onSubmit={onSubmit}
             className="mx-auto mt-6 flex max-w-2xl flex-col gap-3 sm:flex-row sm:justify-center"
@@ -84,25 +80,25 @@ export function HomePage() {
               type="search"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="Masalan: Matrix"
-              className="w-full rounded-lg border-2 border-[#93c5fd] bg-white px-4 py-3 text-base text-slate-800 placeholder:text-slate-400 focus:border-[#3b82f6] focus:outline-none"
+              placeholder="Search: Spider-Man"
+              className="w-full rounded-lg border-2 bg-white px-4 py-3 text-base text-slate-800 placeholder:text-slate-400 focus:outline-none"
             />
             <div className="flex flex-wrap justify-center gap-2 sm:shrink-0">
               <button
                 type="submit"
-                className="rounded-lg border-2 border-[#2563eb] bg-[#3b82f6] px-6 py-3 text-base font-medium text-white hover:bg-[#2563eb]"
+                className="rounded-lg border-2 border-[#3b82f6] bg-[#3b82f6] px-6 py-3 text-base font-medium text-white"
               >
-                Qidirish
+                Search
               </button>
               <button
                 type="button"
                 onClick={() => {
-                  setQuery('')
-                  void loadPopular()
+                  setQuery("");
+                  void loadPopular();
                 }}
-                className="rounded-lg border-2 border-[#64748b] bg-white px-6 py-3 text-base font-medium text-slate-700 hover:bg-slate-50"
+                className="rounded-lg border-2 border-[#3b82f6] bg-[#3b82f6] px-6 py-3 text-base font-medium text-slate-700 text-white"
               >
-                Barchasi
+                All
               </button>
             </div>
           </form>
@@ -122,20 +118,33 @@ export function HomePage() {
         )}
 
         {!loading && !error && movies.length > 0 && (
-          <ul
-            className="grid gap-6"
-            style={{
-              gridTemplateColumns: 'repeat(auto-fill, minmax(13.5rem, 1fr))',
-            }}
-          >
-            {movies.map((movie) => (
-              <li key={movie.id} className="min-w-0">
-                <MovieCard movie={movie} />
-              </li>
-            ))}
-          </ul>
+          <>
+            {query && (
+              <p className="mb-4 text-sm text-slate-500">
+                Jami: {movies.length} ta film topildi
+              </p>
+            )}
+            <ul
+              className="grid gap-6"
+              style={{
+                gridTemplateColumns: "repeat(auto-fill, minmax(13.5rem, 1fr))",
+              }}
+            >
+              {movies.map((movie) => (
+                <li key={movie.id} className="min-w-0">
+                  <MovieCard movie={movie} />
+                </li>
+              ))}
+            </ul>
+          </>
+        )}
+
+        {!loading && !error && movies.length === 0 && (
+          <p className="text-center text-slate-500">
+            Hech qanday film topilmadi.
+          </p>
         )}
       </main>
     </div>
-  )
+  );
 }

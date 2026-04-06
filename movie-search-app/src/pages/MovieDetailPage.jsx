@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { fetchMovieDetail, posterUrlCandidates } from "../api/tmdb";
 import { Spinner } from "../components/Spinner";
@@ -9,7 +9,8 @@ export function MovieDetailPage() {
   const [movie, setMovie] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
-  const [posterIdx, setPosterIdx] = useState(0);
+  const [imgIndex, setImgIndex] = useState(0);
+  const [candidates, setCandidates] = useState([]);
 
   useEffect(() => {
     const numId = Number(id);
@@ -32,7 +33,9 @@ export function MovieDetailPage() {
           setMovie(null);
         } else {
           setMovie(data);
-          setPosterIdx(0);
+          const urls = posterUrlCandidates(data.poster_path, data.poster_url);
+          setCandidates(urls);
+          setImgIndex(0);
         }
       } catch {
         if (!cancelled) {
@@ -50,22 +53,23 @@ export function MovieDetailPage() {
     };
   }, [id]);
 
-  const candidates = useMemo(
-    () =>
-      movie ? posterUrlCandidates(movie.poster_path, movie.poster_url) : [],
-    [movie],
-  );
-  const imgSrc = candidates[posterIdx] ?? candidates[0];
+  const currentSrc = candidates[imgIndex] || "/no-poster.svg";
+
+  const handleImageError = () => {
+    if (imgIndex + 1 < candidates.length) {
+      setImgIndex(imgIndex + 1);
+    }
+  };
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-[#f8fafc] via-[#eef6ff] to-[#dbeafe] text-slate-800">
+    <div className="min-h-screen bg-[white] text-slate-800">
       <div className="mx-auto max-w-3xl px-4 py-6">
         <button
           type="button"
           onClick={() => navigate(-1)}
-          className="mb-4 rounded-lg border-2 border-[#64748b] bg-white px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50"
+          className="mb-4 rounded-lg border-2 border-[black] bg-white px-4 py-2 text-sm font-medium text-slate-700 hover:bg-[black] hover:text-[white]"
         >
-          Orqaga
+          Go Back
         </button>
 
         {loading && <Spinner />}
@@ -80,29 +84,31 @@ export function MovieDetailPage() {
         )}
 
         {!loading && !error && movie && (
-          <article className="overflow-hidden rounded-2xl border-2 border-[#7eb8da] bg-white shadow-lg shadow-slate-300/50 outline outline-1 outline-white">
+          <article className="overflow-hidden rounded-2xl border-2 border-[black] bg-white shadow-lg shadow-slate-300/50 outline outline-1 outline-white">
             <div className="md:flex">
               <div className="md:w-2/5">
                 <img
-                  src={imgSrc}
+                  src={currentSrc}
                   alt={movie.title}
                   className="aspect-[2/3] w-full object-cover md:min-h-full"
-                  referrerPolicy="no-referrer"
                   decoding="async"
-                  onError={() => {
-                    setPosterIdx((i) =>
-                      i + 1 < candidates.length ? i + 1 : i,
-                    );
-                  }}
+                  onError={handleImageError}
                 />
               </div>
               <div className="p-5 md:w-3/5 md:p-8">
-                <h1 className="text-2xl font-bold text-[#1e3a5f] md:text-3xl">
+                <h1 className="text-2xl font-bold text-[black] md:text-3xl">
                   {movie.title}
                 </h1>
-                <p className="mt-2 text-sm text-slate-600">
+                <p className="mt-2 text-sm text-[black]">
                   Sana: {movie.release_date || "—"}
                 </p>
+                <div className="mt-2 flex items-center gap-2">
+                  {movie.vote_average && (
+                    <span className="inline-flex items-center rounded-full bg-[blue] px-2.5 py-0.5 text-sm font-medium text-white">
+                      ★ {Number(movie.vote_average).toFixed(1)}
+                    </span>
+                  )}
+                </div>
                 <p className="mt-5 text-base leading-relaxed text-slate-700">
                   {movie.overview || "Tavsif yo‘q."}
                 </p>
@@ -111,14 +117,14 @@ export function MovieDetailPage() {
           </article>
         )}
 
-        <p className="mt-8 text-center text-sm">
+        <h1 className="mt-8 text-center">
           <Link
             to="/"
-            className="font-medium text-[#2563eb] underline hover:text-[#1d4ed8]"
+            className="font-bold text-[#2563eb] underline-none hover:text-[#1d4ed8]"
           >
-            Bosh sahifa
+            Bosh sahifa →
           </Link>
-        </p>
+        </h1>
       </div>
     </div>
   );

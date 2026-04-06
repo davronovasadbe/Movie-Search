@@ -1,0 +1,165 @@
+{
+  "results": [
+    {
+      "id": 299534,
+      "title": "Avengers: Endgame",
+      "overview": "After the devastating events of Avengers: Infinity War, the universe is in ruins. With the help of remaining allies, the Avengers assemble once more in order to reverse Thanos' actions and restore balance to the universe.",
+      "poster_url": "https://image.tmdb.org/t/p/w500/or06FN3Dka5tukK1e9sl16pB3iy.jpg",
+      "vote_average": 8.3,
+      "release_date": "2019-04-24"
+    },
+    {
+      "id": 299536,
+      "title": "Avengers: Infinity War",
+      "overview": "As the Avengers and their allies have continued to protect the world from threats too large for any one hero to handle, a new danger has emerged from the cosmic shadows: Thanos.",
+      "poster_url": "https://image.tmdb.org/t/p/w500/7WsyChQLEftFiDOVTGkv3hFpyyt.jpg",
+      "vote_average": 8.2,
+      "release_date": "2018-04-25"
+    },
+    {
+      "id": 634649,
+      "title": "Spider-Man: No Way Home",
+      "overview": "With Spider-Man's identity now revealed, Peter asks Doctor Strange for help. When a spell goes wrong, dangerous foes from other worlds start to appear.",
+      "poster_url": "https://image.tmdb.org/t/p/w500/1g0dhYtq4irTY1GPXvft6k4YLjm.jpg",
+      "vote_average": 7.9,
+      "release_date": "2021-12-15"
+    },
+    {
+      "id": 155,
+      "title": "The Dark Knight",
+      "overview": "When the menace known as the Joker wreaks havoc and chaos on the people of Gotham, Batman must accept one of the greatest psychological and physical tests of his ability to fight injustice.",
+      "poster_url": "https://image.tmdb.org/t/p/w500/qJ2tW6WMUDux911r6m7haRef0WH.jpg",
+      "vote_average": 8.5,
+      "release_date": "2008-07-18"
+    },
+    {
+      "id": 27205,
+      "title": "Inception",
+      "overview": "A thief who steals corporate secrets through the use of dream-sharing technology is given the inverse task of planting an idea into the mind of a C.E.O.",
+      "poster_url": "https://image.tmdb.org/t/p/w500/9gk7adHYeDvHkCSEqAvQNLV5Uge.jpg",
+      "vote_average": 8.4,
+      "release_date": "2010-07-16"
+    },
+
+    {
+      "id": 157336,
+      "title": "Interstellar",
+      "overview": "A team of explorers travel through a wormhole in space in an attempt to ensure humanity's survival.",
+      "poster_url": "https://image.tmdb.org/t/p/w500/gEU2AHniKlcm5LSEsZsJSGWiOZh.jpg",
+      "vote_average": 8.4,
+      "release_date": "2014-11-07"
+    },
+    {
+      "id": 19995,
+      "title": "Avatar",
+      "overview": "A paraplegic Marine dispatched to the moon Pandora on a unique mission becomes torn between following his orders and protecting the world he feels is his home.",
+      "poster_url": "https://image.tmdb.org/t/p/w500/jRXYjXNq0s2odVsEqBlf626If4.jpg",
+      "vote_average": 7.6,
+      "release_date": "2009-12-18"
+    },
+    {
+      "id": 597,
+      "title": "Titanic",
+      "overview": "A seventeen-year-old aristocrat falls in love with a kind but poor artist aboard the luxurious, ill-fated R.M.S. Titanic.",
+      "poster_url": "https://image.tmdb.org/t/p/w500/9xjZSARrlDhuNNfA8wFH2Pf6lHC.jpg",
+      "vote_average": 7.9,
+      "release_date": "1997-11-18"
+    },
+    {
+      "id": 603,
+      "title": "The Matrix",
+      "overview": "A computer hacker learns from mysterious rebels about the true nature of his reality and his role in the war against its controllers.",
+      "poster_url": "https://image.tmdb.org/t/p/w500/f89U3ADr1oiB1s9GkdPOEpXCb5H.jpg",
+      "vote_average": 8.2,
+      "release_date": "1999-03-31"
+    },
+    {
+      "id": 671,
+      "title": "Harry Potter and the Sorcerer's Stone",
+      "overview": "An orphaned boy enrolls in a school of wizardry, where he learns the truth about himself, his family and the terrible evil that haunts the magical world.",
+      "poster_url": "https://image.tmdb.org/t/p/w500/wuMc08IOOXBqnEzxrjtRLgJECpA.jpg",
+      "vote_average": 7.9,
+      "release_date": "2001-11-16"
+    },
+    {
+      "id": 135397,
+      "title": "Jurassic World",
+      "overview": "A new theme park is built on the original site of Jurassic Park. Everything is going well until the park's newest attraction—a genetically modified giant dinosaur—escapes and goes on a rampage.",
+      "poster_url": "https://image.tmdb.org/t/p/w500/lA7htwG2aczIKMtz1M34inyUpfC.jpg",
+      "vote_average": 6.7,
+      "release_date": "2015-06-12"
+    },
+    {
+      "id": 1858,
+      "title": "Transformers",
+      "overview": "An ancient struggle between two extraterrestrial factions, the Autobots and the Decepticons, comes to Earth, where a teenager finds himself in the middle of the conflict.",
+      "poster_url": "https://image.tmdb.org/t/p/w500/mkk9n8JYK1rFI4nhRsiizdu5iai.jpg",
+      "vote_average": 6.9,
+      "release_date": "2007-07-03"
+    },
+    {
+      "id": 9799,
+      "title": "Fast & Furious",
+      "overview": "When a crime brings them back to L.A., fugitive ex-con Dom Toretto and his crew are reunited, facing a common enemy and a dangerous mission.",
+      "poster_url": "https://image.tmdb.org/t/p/w500/lgCmC07hDpvNijsX6PCtFqca39Y.jpg",
+      "vote_average": 6.6,
+      "release_date": "2009-04-03"
+    },
+    {
+      "id": 1726,
+      "title": "Iron Man",
+      "overview": "After being held captive in an Afghan cave, billionaire engineer Tony Stark creates a unique weaponized suit of armor to fight evil.",
+      "poster_url": "https://image.tmdb.org/t/p/w500/78lPtwv72eTNmFWRTDVbV84WYhb.jpg",
+      "vote_average": 7.6,
+      "release_date": "2008-05-02"
+    },
+    {
+      "id": 284053,
+      "title": "Thor: Ragnarok",
+      "overview": "Thor is imprisoned on the other side of the universe and finds himself in a race against time to get back to Asgard to stop Ragnarok, the destruction of his homeworld.",
+      "poster_url": "https://image.tmdb.org/t/p/w500/rzRwTcFvttcYogZaYPb6h7vkXR9.jpg",
+      "vote_average": 7.6,
+      "release_date": "2017-10-25"
+    },
+    {
+      "id": 284052,
+      "title": "Doctor Strange",
+      "overview": "A former neurosurgeon embarks on a journey of healing only to be drawn into the world of the mystic arts.",
+      "poster_url": "https://image.tmdb.org/t/p/w500/uGBsW3RYBD7EUqKo9ovyPFAqrN2.jpg",
+      "vote_average": 7.4,
+      "release_date": "2016-10-25"
+    },
+    {
+      "id": 284054,
+      "title": "Black Panther",
+      "overview": "After the death of his father, T'Challa returns home to Wakanda to inherit his throne. However, a powerful enemy related to his family's legacy threatens to attack his nation.",
+      "poster_url": "https://image.tmdb.org/t/p/w500/uxzzxijg1YovktRc1AzYyYePsaf.jpg",
+      "vote_average": 7.3,
+      "release_date": "2018-02-13"
+    },
+    {
+      "id": 271110,
+      "title": "Captain America: Civil War",
+      "overview": "Political interference in the Avengers' activities causes a rift between former allies Captain America and Iron Man.",
+      "poster_url": "https://image.tmdb.org/t/p/w500/rAGiZg8KeppPin0DhXY2b9IgADv.jpg",
+      "vote_average": 7.4,
+      "release_date": "2016-05-06"
+    },
+    {
+      "id": 209112,
+      "title": "Batman v Superman: Dawn of Justice",
+      "overview": "Fearing that the actions of Superman are left unchecked, Batman takes on the Man of Steel, while the world wrestles with what kind of a hero it really needs.",
+      "poster_url": "https://image.tmdb.org/t/p/w500/cGOPbv9wA5gEclw3pJuqznUlYt6.jpg",
+      "vote_average": 5.9,
+      "release_date": "2016-03-23"
+    },
+    {
+      "id": 22,
+      "title": "Pirates of the Caribbean: The Curse of the Black Pearl",
+      "overview": "Blacksmith Will Turner teams up with eccentric pirate Captain Jack Sparrow to save his love, the governor's daughter, from Jack's former pirate allies.",
+      "poster_url": "https://image.tmdb.org/t/p/w500/z8ulnBqDIpvSkM3n8tTYuXxwTQz.jpg",
+      "vote_average": 7.8,
+      "release_date": "2003-07-09"
+    }
+  ]
+}
